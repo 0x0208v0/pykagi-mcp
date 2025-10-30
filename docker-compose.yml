@@ -1,0 +1,45 @@
+services:
+  service:
+    user: root
+    container_name: 'pykagi-mcp'
+    hostname: 'pykagi-mcp'
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    working_dir: /opt/pykagi_mcp
+    restart: 'always'
+    volumes:
+      - '.:/opt/pykagi_mcp'
+    environment:
+      - KAGI_SESSION_TOKEN=${KAGI_SESSION_TOKEN}
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    logging:
+      driver: 'json-file'
+      options:
+        max-size: '100M'
+        max-file: '10'
+    command:
+      - sh
+      - -c
+      - |
+        supervisord -c supervisor.conf -n
+    ports:
+      - '0.0.0.0:8866:8866'
+      - '[::]:8866:8866'
+    networks:
+      - pykagi-mcp-network
+
+networks:
+  pykagi-mcp-network:
+    name: pykagi-mcp-network
+    enable_ipv6: true
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.21.0.0/16
+          gateway: 172.21.0.1
+        - subnet: fd00:db8:5678::/64
+          gateway: fd00:db8:5678::1
