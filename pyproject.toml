@@ -35,7 +35,7 @@ version = { attr = "pykagi_mcp.__version__.__version__" }
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["nodeseekmcp*"]
+include = ["pykagi_mcp*"]
 
 [tool.setuptools.package-data]
 "*" = ["*.*"]
