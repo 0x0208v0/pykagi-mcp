@@ -12,7 +12,7 @@ ENV TZ=Asia/Shanghai
 
 WORKDIR /opt/pykagi_mcp
 COPY --from=builder /opt/dist /opt/pykagi_mcp/dist
-RUN python -m pip install --no-cache-dir /opt/pykagi_mcp/dist/*.whl && rm -rf /opt/pykagi_mcp/dist
+RUN  apk add git && python -m pip install --no-cache-dir /opt/pykagi_mcp/dist/*.whl && rm -rf /opt/pykagi_mcp/dist
 
 COPY ./supervisor.conf /opt/pykagi_mcp
 COPY ./gunicorn.conf.py /opt/pykagi_mcp
