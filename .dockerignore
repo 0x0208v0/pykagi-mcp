@@ -1,0 +1,5 @@
+*
+!pykagi_mcp
+!pyproject.toml
+!gunicorn.conf.py
+!supervisor.conf
