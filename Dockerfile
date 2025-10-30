@@ -17,6 +17,6 @@ RUN  apk add git && python -m pip install --no-cache-dir /opt/pykagi_mcp/dist/*.
 COPY ./supervisor.conf /opt/pykagi_mcp
 COPY ./gunicorn.conf.py /opt/pykagi_mcp
 
-EXPOSE 8866
+EXPOSE 8867
 
 CMD ["supervisord", "-c", "supervisor.conf", "-n"]

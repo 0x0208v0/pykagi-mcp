@@ -26,8 +26,8 @@ services:
       - |
         supervisord -c supervisor.conf -n
     ports:
-      - '0.0.0.0:8866:8866'
-      - '[::]:8866:8866'
+      - '0.0.0.0:8867:8867'
+      - '[::]:8867:8867'
     networks:
       - pykagi-mcp-network
 
