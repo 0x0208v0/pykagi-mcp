@@ -39,7 +39,7 @@ networks:
     ipam:
       driver: default
       config:
-        - subnet: 172.21.0.0/16
-          gateway: 172.21.0.1
-        - subnet: fd00:db8:5678::/64
-          gateway: fd00:db8:5678::1
+        - subnet: 172.22.0.0/16
+          gateway: 172.22.0.1
+        - subnet: fd00:db8:5679::/64
+          gateway: fd00:db8:5679::1
